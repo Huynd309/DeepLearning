@@ -1,0 +1,2 @@
+﻿model,budget,runs,accuracy_mean,accuracy_sd,balanced_accuracy_mean,balanced_accuracy_sd,precision_macro_mean,precision_macro_sd,recall_macro_mean,recall_macro_sd,f1_macro_mean,f1_macro_sd,backbone_params,head_params,test_count,weights
+resnet50,40,1,0.9428571428571428,0.0,0.9428571428571428,0.0,0.9438095238095239,0.0,0.9428571428571428,0.0,0.9428388980113118,0.0,23508032,10245,70,IMAGENET1K_V1

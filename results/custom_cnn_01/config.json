@@ -1,0 +1,52 @@
+{
+  "dataset": "AID-5 · CNN tự viết",
+  "models": [
+    "custom_cnn"
+  ],
+  "budgets": [
+    40
+  ],
+  "seeds": [
+    11
+  ],
+  "split_seed": 417,
+  "image_size": 128,
+  "normalization": "rgb_half",
+  "views": 3,
+  "val_fraction": 0.2,
+  "test_fraction": 0.2,
+  "epochs": 60,
+  "patience": 15,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.001,
+  "device": "cpu",
+  "threads": 4,
+  "torch": "2.2.2",
+  "pretrained": false,
+  "trainable_parameters": 163989,
+  "split_counts": {
+    "train_pool": {
+      "forest": 42,
+      "farmland": 42,
+      "residential": 42,
+      "water": 42,
+      "bare_land": 42
+    },
+    "val": {
+      "forest": 14,
+      "farmland": 14,
+      "residential": 14,
+      "water": 14,
+      "bare_land": 14
+    },
+    "test": {
+      "forest": 14,
+      "farmland": 14,
+      "residential": 14,
+      "water": 14,
+      "bare_land": 14
+    }
+  },
+  "exact_duplicates_removed": 0
+}

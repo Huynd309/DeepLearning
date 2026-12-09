@@ -1,0 +1,2 @@
+﻿model,budget,seed,accuracy,balanced_accuracy,precision_macro,recall_macro,f1_macro,best_epoch,test_count,backbone_params,head_params,extraction_seconds,head_fit_seconds,weights,total_fit_seconds
+custom_cnn,40,11,0.8,0.8,0.8012878787878787,0.8,0.7973742017879949,19,70,97680,66309,0.0,166.86994206698728,RANDOM_TRAINED_FROM_SCRATCH,166.86994206698728

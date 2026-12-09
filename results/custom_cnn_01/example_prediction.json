@@ -1,0 +1,30 @@
+{
+  "prediction": "Rừng",
+  "scores": [
+    {
+      "label": "forest",
+      "nhan": "Rừng",
+      "diem_softmax": 0.995402
+    },
+    {
+      "label": "farmland",
+      "nhan": "Đất nông nghiệp",
+      "diem_softmax": 0.003344
+    },
+    {
+      "label": "water",
+      "nhan": "Mặt nước",
+      "diem_softmax": 0.001069
+    },
+    {
+      "label": "residential",
+      "nhan": "Khu dân cư",
+      "diem_softmax": 0.000156
+    },
+    {
+      "label": "bare_land",
+      "nhan": "Đất trống",
+      "diem_softmax": 2.8e-05
+    }
+  ]
+}

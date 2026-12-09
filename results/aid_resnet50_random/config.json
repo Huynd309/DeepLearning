@@ -1,0 +1,56 @@
+{
+  "dataset": "AID-5 · Mẫu 350 ảnh",
+  "models": [
+    "resnet50_random"
+  ],
+  "budgets": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "split_seed": 417,
+  "val_fraction": 0.2,
+  "test_fraction": 0.2,
+  "image_size": 128,
+  "views": 3,
+  "batch_size": 32,
+  "epochs": 40,
+  "patience": 8,
+  "learning_rate": 0.01,
+  "workers": 0,
+  "threads": 4,
+  "device": "cpu",
+  "python": "3.12.16",
+  "torch": "2.6.0+cpu",
+  "torchvision": "0.21.0+cpu",
+  "split_counts": {
+    "train_pool": {
+      "forest": 42,
+      "farmland": 42,
+      "residential": 42,
+      "water": 42,
+      "bare_land": 42
+    },
+    "val": {
+      "forest": 14,
+      "farmland": 14,
+      "residential": 14,
+      "water": 14,
+      "bare_land": 14
+    },
+    "test": {
+      "forest": 14,
+      "farmland": 14,
+      "residential": 14,
+      "water": 14,
+      "bare_land": 14
+    }
+  },
+  "exact_duplicates_removed": 0
+}

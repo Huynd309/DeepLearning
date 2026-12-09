@@ -1,0 +1,2 @@
+﻿model,budget,runs,accuracy_mean,accuracy_sd,balanced_accuracy_mean,balanced_accuracy_sd,precision_macro_mean,precision_macro_sd,recall_macro_mean,recall_macro_sd,f1_macro_mean,f1_macro_sd,backbone_params,head_params,test_count,weights
+custom_cnn,40,1,0.8,0.0,0.8,0.0,0.8012878787878787,0.0,0.8,0.0,0.7973742017879949,0.0,97680,66309,70,RANDOM_TRAINED_FROM_SCRATCH

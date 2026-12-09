@@ -1,0 +1,23 @@
+[
+  {
+    "anh": "data/aid_5class/forest/Forest_forest_96.jpg",
+    "nhan_du_doan": "Rừng",
+    "top_k": [
+      {
+        "label": "forest",
+        "nhan": "Rừng",
+        "diem_softmax": 0.999989
+      },
+      {
+        "label": "farmland",
+        "nhan": "Đất nông nghiệp",
+        "diem_softmax": 5e-06
+      },
+      {
+        "label": "bare_land",
+        "nhan": "Đất trống",
+        "diem_softmax": 5e-06
+      }
+    ]
+  }
+]

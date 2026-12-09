@@ -1,0 +1,2 @@
+﻿model,budget,seed,accuracy,balanced_accuracy,precision_macro,recall_macro,f1_macro,best_epoch,test_count,backbone_params,head_params,extraction_seconds,head_fit_seconds,weights
+resnet50,40,11,0.9428571428571428,0.9428571428571428,0.9438095238095239,0.9428571428571428,0.9428388980113118,39,70,23508032,10245,24.625466035999125,0.6931034450099105,IMAGENET1K_V1
