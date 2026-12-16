@@ -1,0 +1,14 @@
+{
+  "subset": "test",
+  "images": 414,
+  "accuracy": 0.9371980676328503,
+  "balanced_accuracy": 0.9300063060878003,
+  "cohen_kappa": 0.915240090082996,
+  "precision_macro": 0.932360135764565,
+  "recall_macro": 0.9300063060878003,
+  "f1_macro": 0.9297516725717028,
+  "precision_weighted": 0.9386598034974443,
+  "recall_weighted": 0.9371980676328503,
+  "f1_weighted": 0.937166912910759,
+  "roc_auc_ovr_macro": 0.9968891923201308
+}

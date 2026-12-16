@@ -12,10 +12,10 @@ import numpy as np
 import torch
 import torchvision
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
-from torch import nn
+from torch import device, nn
 from torch.utils.data import DataLoader
 
-from .data import ImageDataset, holdout, scan, split_counts, training_indices, write_split
+from .data import ImageDataset, holdout, load_split, scan, split_counts, training_indices, write_split
 from .labels import CLASSES
 from .models import MODEL_NAMES, build_backbone, device_for, normalize_features, seed_torch
 
@@ -110,7 +110,13 @@ def evaluate(model, test_x, test_y):
 
 
 def experiment(args):
-    budgets = sorted(set(args.budgets))
+    if args.split:
+        data, parts = load_split(args.data, args.split)
+        duplicates = 0
+        if args.budgets is None:  # mặc định: dùng toàn bộ tập train
+            args.budgets = [max(sum(data[i].label == c for i in parts["train_pool"])
+                                for c in range(len(CLASSES)))]
+    budgets = sorted(set(args.budgets or [5, 10, 20, 40]))
     seeds = list(dict.fromkeys(args.seeds))
     names = list(dict.fromkeys(args.models))
     keys = list(CLASSES)
@@ -124,8 +130,9 @@ def experiment(args):
     torch.set_num_threads(args.threads)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
-    data, duplicates = scan(args.data)
-    parts = holdout(data, args.split_seed, args.val_fraction, args.test_fraction, budgets[-1])
+    if not args.split:
+        data, duplicates = scan(args.data)
+        parts = holdout(data, args.split_seed, args.val_fraction, args.test_fraction, budgets[-1])
     chosen = {
         (budget, seed): training_indices(data, parts["train_pool"], budget, seed)
         for budget in budgets for seed in seeds
@@ -148,8 +155,9 @@ def experiment(args):
         "budgets": budgets,
         "seeds": seeds,
         "split_seed": args.split_seed,
-        "val_fraction": args.val_fraction,
-        "test_fraction": args.test_fraction,
+        "split_file": str(args.split) if args.split else None,
+        "val_fraction": None if args.split else args.val_fraction,
+        "test_fraction": None if args.split else args.test_fraction,
         "image_size": args.size,
         "views": args.views,
         "batch_size": args.batch_size,
@@ -167,9 +175,21 @@ def experiment(args):
     }
     (out / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    def loader(indices, views=1):
-        ds = ImageDataset(args.data, data, indices, args.size, views)
-        return DataLoader(ds, batch_size=args.batch_size, num_workers=args.workers)
+    def loader(indices, views=1, augment=False):
+        ds = ImageDataset(
+            args.data,
+            data,
+            indices,
+            args.size,
+            views=views,
+            augment=augment
+    )
+
+    return DataLoader(
+        ds,
+        batch_size=args.batch_size,
+        num_workers=args.workers
+    )
 
     runs = []
     predictions = []
@@ -182,9 +202,27 @@ def experiment(args):
         backbone = backbone.to(device)
         parameters = sum(parameter.numel() for parameter in backbone.parameters())
         started = perf_counter()
-        train_x, train_y, train_order = extract(backbone, loader(union, args.views), device)
-        val_x, val_y, _ = extract(backbone, loader(parts["val"]), device)
-        test_x, test_y, test_order = extract(backbone, loader(parts["test"]), device)
+        # Train: bật Data Augmentation
+        train_x, train_y, train_order = extract(
+    backbone,
+    loader(union, args.views, augment=True),
+    device
+)
+
+        # Validation: không tăng cường dữ liệu
+        val_x, val_y, _ = extract(
+    backbone,
+    loader(parts["val"], augment=False),
+    device
+)
+
+        # Test: không tăng cường dữ liệu
+        test_x, test_y, test_order = extract(
+    backbone,
+    loader(parts["test"], augment=False),
+    device
+)
+        
         extract_seconds = perf_counter() - started
         del backbone
         offsets = {index: start for start, index in enumerate(train_order[::args.views].tolist())}
@@ -228,7 +266,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="Đường dẫn mới cho lần chạy.")
     parser.add_argument("--dataset-name", default="Bộ dữ liệu tùy chỉnh")
     parser.add_argument("--models", nargs="+", default=["resnet50", "vgg16", "densenet121"], choices=MODEL_NAMES)
-    parser.add_argument("--budgets", type=int, nargs="+", default=[5, 10, 20, 40])
+    parser.add_argument("--budgets", type=int, nargs="+", default=None)
+    parser.add_argument("--split", type=Path, help="CSV do landcover.split tạo ra.")
     parser.add_argument("--seeds", type=int, nargs="+", default=[11, 23, 37])
     parser.add_argument("--split-seed", type=int, default=417)
     parser.add_argument("--val-fraction", type=float, default=0.2)

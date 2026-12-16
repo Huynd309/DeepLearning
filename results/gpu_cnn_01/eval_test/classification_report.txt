@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+      forest     0.9697    0.8421    0.9014        38
+    farmland     0.8525    0.9286    0.8889        56
+ residential     0.9664    0.9600    0.9632       150
+       water     0.9344    0.9194    0.9268       124
+   bare_land     0.9388    1.0000    0.9684        46
+
+    accuracy                         0.9372       414
+   macro avg     0.9324    0.9300    0.9298       414
+weighted avg     0.9387    0.9372    0.9372       414

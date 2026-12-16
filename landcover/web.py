@@ -15,7 +15,7 @@ MAX_UPLOAD = 10 * 1024 * 1024
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    default = ROOT / "results/custom_cnn_01/checkpoints/custom_cnn.pt"
+    default = ROOT / "results/transfer_01/checkpoints/resnet50.pt"
     parser.add_argument("--checkpoint", type=Path, default=default)
     parser.add_argument("--port", type=int, default=8501)
     args = parser.parse_args()
@@ -23,7 +23,7 @@ def main():
     from .predict import load_predictor
 
     print("Đang nạp mô hình…", flush=True)
-    classify = load_predictor(args.checkpoint, "cpu")
+    classify = load_predictor(args.checkpoint, "auto")
 
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, body, content_type="application/json; charset=utf-8"):
